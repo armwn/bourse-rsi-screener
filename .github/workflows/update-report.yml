@@ -1,0 +1,63 @@
+name: Update report
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 14:30 Asia/Tehran = 11:00 UTC
+    - cron: "0 11 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: [self-hosted, windows, bourse]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: Seed market database
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force data_cache | Out-Null
+          $seed = "D:\python\new\data_cache"
+          if (-not (Test-Path "data_cache\bourse.db") -and (Test-Path "$seed\bourse.db")) {
+            Copy-Item "$seed\bourse.db*" "data_cache\" -Force
+            if (Test-Path "$seed\_symbols.json") {
+              Copy-Item "$seed\_symbols.json" "data_cache\" -Force
+            }
+          }
+
+      - name: Run screener
+        shell: powershell
+        env:
+          BOURSE_NO_BROWSER: "1"
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          $py = "D:\python\new\venv\Scripts\python.exe"
+          if (-not (Test-Path $py)) {
+            python -m pip install -r requirements.txt
+            $py = "python"
+          }
+          & $py screener.py --no-browser
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Prepare site
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force _site | Out-Null
+          Copy-Item "output\report.html" "_site\index.html" -Force
+          Set-Content -Path "_site\.nojekyll" -Value "" -Encoding ascii
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4

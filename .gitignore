@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+.vscode/
+data_cache/
+output/*.csv
+output/report_20*.html
+output/backtest_5y_report_*.html
+price_forecast/output/
+_site/

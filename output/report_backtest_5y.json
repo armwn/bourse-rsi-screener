@@ -1,0 +1,631 @@
+{
+  "from": "2021-11-11",
+  "to": "2026-11-08",
+  "generated": "2026-11-11",
+  "symbols_total": 963,
+  "symbols_ok": 835,
+  "skipped": {
+    "no_data": 8,
+    "stale": 112,
+    "illiquid": 8
+  },
+  "trades": 774,
+  "win_rate_pct": 59.4,
+  "avg_return_pct": 4.91,
+  "median_return_pct": 16.9,
+  "avg_win_pct": 15.47,
+  "avg_loss_pct": -10.55,
+  "profit_factor": 2.15,
+  "stop_pct": 41.6,
+  "tp1_hit_pct": 57.8,
+  "tp2_hit_pct": 51.7,
+  "time_exit_pct": 6.7,
+  "avg_bars": 18.3,
+  "avg_hold_days": 40.2,
+  "sum_return_pct": 3803.75,
+  "rules": {
+    "tp1": 0.15,
+    "tp2": 0.2,
+    "sl": 0.1,
+    "cost": 0.006,
+    "rsi_level": 30.0,
+    "rsi_len": {
+      "D": 21,
+      "W": 12
+    }
+  },
+  "by_timeframe": [
+    {
+      "timeframe": "روزانه",
+      "trades": 455,
+      "win_rate_pct": 59.1,
+      "avg_return_pct": 4.72,
+      "median_return_pct": 13.96,
+      "avg_win_pct": 15.22,
+      "avg_loss_pct": -10.48,
+      "profit_factor": 2.1,
+      "stop_pct": 40.4,
+      "tp1_hit_pct": 56.7,
+      "tp2_hit_pct": 49.0,
+      "time_exit_pct": 10.5,
+      "avg_bars": 27.0,
+      "avg_hold_days": 42.8
+    },
+    {
+      "timeframe": "هفتگی",
+      "trades": 319,
+      "win_rate_pct": 59.9,
+      "avg_return_pct": 5.2,
+      "median_return_pct": 16.9,
+      "avg_win_pct": 15.82,
+      "avg_loss_pct": -10.65,
+      "profit_factor": 2.22,
+      "stop_pct": 43.3,
+      "tp1_hit_pct": 59.2,
+      "tp2_hit_pct": 55.5,
+      "time_exit_pct": 1.3,
+      "avg_bars": 5.9,
+      "avg_hold_days": 36.4
+    },
+    {
+      "timeframe": "کل",
+      "trades": 774,
+      "win_rate_pct": 59.4,
+      "avg_return_pct": 4.91,
+      "median_return_pct": 16.9,
+      "avg_win_pct": 15.47,
+      "avg_loss_pct": -10.55,
+      "profit_factor": 2.15,
+      "stop_pct": 41.6,
+      "tp1_hit_pct": 57.8,
+      "tp2_hit_pct": 51.7,
+      "time_exit_pct": 6.7,
+      "avg_bars": 18.3,
+      "avg_hold_days": 40.2
+    }
+  ],
+  "by_year": [
+    {
+      "year": 2021,
+      "trades": 71,
+      "win_rate_pct": 15.5,
+      "avg_return_pct": -7.09,
+      "median_return_pct": -10.6,
+      "total_return_sum_pct": -503.32,
+      "stop_pct": 87.3,
+      "tp1_hit_pct": 14.1,
+      "tp2_hit_pct": 11.3,
+      "avg_bars": 9.2
+    },
+    {
+      "year": 2022,
+      "trades": 247,
+      "win_rate_pct": 66.8,
+      "avg_return_pct": 7.33,
+      "median_return_pct": 16.9,
+      "total_return_sum_pct": 1809.91,
+      "stop_pct": 35.6,
+      "tp1_hit_pct": 66.8,
+      "tp2_hit_pct": 64.0,
+      "avg_bars": 13.2
+    },
+    {
+      "year": 2023,
+      "trades": 31,
+      "win_rate_pct": 38.7,
+      "avg_return_pct": -1.72,
+      "median_return_pct": -10.6,
+      "total_return_sum_pct": -53.25,
+      "stop_pct": 64.5,
+      "tp1_hit_pct": 35.5,
+      "tp2_hit_pct": 22.6,
+      "avg_bars": 26.5
+    },
+    {
+      "year": 2024,
+      "trades": 205,
+      "win_rate_pct": 58.0,
+      "avg_return_pct": 4.21,
+      "median_return_pct": 8.44,
+      "total_return_sum_pct": 862.73,
+      "stop_pct": 37.6,
+      "tp1_hit_pct": 53.2,
+      "tp2_hit_pct": 42.9,
+      "avg_bars": 26.0
+    },
+    {
+      "year": 2025,
+      "trades": 183,
+      "win_rate_pct": 67.8,
+      "avg_return_pct": 7.05,
+      "median_return_pct": 16.9,
+      "total_return_sum_pct": 1289.63,
+      "stop_pct": 36.6,
+      "tp1_hit_pct": 67.2,
+      "tp2_hit_pct": 60.1,
+      "avg_bars": 20.4
+    },
+    {
+      "year": 2026,
+      "trades": 37,
+      "win_rate_pct": 78.4,
+      "avg_return_pct": 10.76,
+      "median_return_pct": 16.9,
+      "total_return_sum_pct": 398.04,
+      "stop_pct": 21.6,
+      "tp1_hit_pct": 78.4,
+      "tp2_hit_pct": 78.4,
+      "avg_bars": 9.1
+    }
+  ],
+  "monthly_equity_sum": [
+    {
+      "month": "2021-11",
+      "count": 36,
+      "mean": -0.06922873868829797,
+      "sum": -2.492234592778727,
+      "cum_sum_pct": -249.22,
+      "avg_pct": -6.92,
+      "sum_pct": -249.22
+    },
+    {
+      "month": "2021-12",
+      "count": 35,
+      "mean": -0.0725980709783842,
+      "sum": -2.540932484243447,
+      "cum_sum_pct": -503.32,
+      "avg_pct": -7.26,
+      "sum_pct": -254.09
+    },
+    {
+      "month": "2022-01",
+      "count": 42,
+      "mean": -0.05123522238143258,
+      "sum": -2.151879340020168,
+      "cum_sum_pct": -718.5,
+      "avg_pct": -5.12,
+      "sum_pct": -215.19
+    },
+    {
+      "month": "2022-02",
+      "count": 49,
+      "mean": 0.09034507032395636,
+      "sum": 4.4269084458738615,
+      "cum_sum_pct": -275.81,
+      "avg_pct": 9.03,
+      "sum_pct": 442.69
+    },
+    {
+      "month": "2022-03",
+      "count": 67,
+      "mean": 0.12532096809056004,
+      "sum": 8.396504862067523,
+      "cum_sum_pct": 563.84,
+      "avg_pct": 12.53,
+      "sum_pct": 839.65
+    },
+    {
+      "month": "2022-04",
+      "count": 25,
+      "mean": 0.1157327419360674,
+      "sum": 2.8933185484016852,
+      "cum_sum_pct": 853.17,
+      "avg_pct": 11.57,
+      "sum_pct": 289.33
+    },
+    {
+      "month": "2022-05",
+      "count": 4,
+      "mean": 0.10024999999999995,
+      "sum": 0.4009999999999998,
+      "cum_sum_pct": 893.27,
+      "avg_pct": 10.02,
+      "sum_pct": 40.1
+    },
+    {
+      "month": "2022-07",
+      "count": 3,
+      "mean": 0.027333333333333303,
+      "sum": 0.0819999999999999,
+      "cum_sum_pct": 901.47,
+      "avg_pct": 2.73,
+      "sum_pct": 8.2
+    },
+    {
+      "month": "2022-08",
+      "count": 8,
+      "mean": -0.0763656385246188,
+      "sum": -0.6109251081969505,
+      "cum_sum_pct": 840.38,
+      "avg_pct": -7.64,
+      "sum_pct": -61.09
+    },
+    {
+      "month": "2022-09",
+      "count": 8,
+      "mean": -0.071625,
+      "sum": -0.573,
+      "cum_sum_pct": 783.08,
+      "avg_pct": -7.16,
+      "sum_pct": -57.3
+    },
+    {
+      "month": "2022-10",
+      "count": 11,
+      "mean": 0.09399999999999994,
+      "sum": 1.0339999999999994,
+      "cum_sum_pct": 886.48,
+      "avg_pct": 9.4,
+      "sum_pct": 103.4
+    },
+    {
+      "month": "2022-11",
+      "count": 19,
+      "mean": 0.14650036448461867,
+      "sum": 2.783506925207755,
+      "cum_sum_pct": 1164.83,
+      "avg_pct": 14.65,
+      "sum_pct": 278.35
+    },
+    {
+      "month": "2022-12",
+      "count": 11,
+      "mean": 0.12887680543755306,
+      "sum": 1.4176448598130835,
+      "cum_sum_pct": 1306.59,
+      "avg_pct": 12.89,
+      "sum_pct": 141.76
+    },
+    {
+      "month": "2023-01",
+      "count": 2,
+      "mean": 0.03150000000000003,
+      "sum": 0.06300000000000006,
+      "cum_sum_pct": 1312.89,
+      "avg_pct": 3.15,
+      "sum_pct": 6.3
+    },
+    {
+      "month": "2023-02",
+      "count": 1,
+      "mean": 0.16899999999999993,
+      "sum": 0.16899999999999993,
+      "cum_sum_pct": 1329.79,
+      "avg_pct": 16.9,
+      "sum_pct": 16.9
+    },
+    {
+      "month": "2023-03",
+      "count": 2,
+      "mean": 0.15429593094944505,
+      "sum": 0.3085918618988901,
+      "cum_sum_pct": 1360.65,
+      "avg_pct": 15.43,
+      "sum_pct": 30.86
+    },
+    {
+      "month": "2023-04",
+      "count": 2,
+      "mean": 0.08570420420420416,
+      "sum": 0.17140840840840832,
+      "cum_sum_pct": 1377.79,
+      "avg_pct": 8.57,
+      "sum_pct": 17.14
+    },
+    {
+      "month": "2023-06",
+      "count": 1,
+      "mean": -0.11235018495684346,
+      "sum": -0.11235018495684346,
+      "cum_sum_pct": 1366.56,
+      "avg_pct": -11.24,
+      "sum_pct": -11.24
+    },
+    {
+      "month": "2023-08",
+      "count": 5,
+      "mean": -0.006694843617920543,
+      "sum": -0.033474218089602714,
+      "cum_sum_pct": 1363.21,
+      "avg_pct": -0.67,
+      "sum_pct": -3.35
+    },
+    {
+      "month": "2023-09",
+      "count": 2,
+      "mean": -0.11291314256773866,
+      "sum": -0.2258262851354773,
+      "cum_sum_pct": 1340.63,
+      "avg_pct": -11.29,
+      "sum_pct": -22.58
+    },
+    {
+      "month": "2023-10",
+      "count": 1,
+      "mean": 0.16899999999999993,
+      "sum": 0.16899999999999993,
+      "cum_sum_pct": 1357.53,
+      "avg_pct": 16.9,
+      "sum_pct": 16.9
+    },
+    {
+      "month": "2023-11",
+      "count": 8,
+      "mean": -0.09518683862972385,
+      "sum": -0.7614947090377908,
+      "cum_sum_pct": 1281.38,
+      "avg_pct": -9.52,
+      "sum_pct": -76.15
+    },
+    {
+      "month": "2023-12",
+      "count": 7,
+      "mean": -0.04004592531263217,
+      "sum": -0.2803214771884252,
+      "cum_sum_pct": 1253.34,
+      "avg_pct": -4.0,
+      "sum_pct": -28.03
+    },
+    {
+      "month": "2024-01",
+      "count": 5,
+      "mean": -0.1020194558418684,
+      "sum": -0.510097279209342,
+      "cum_sum_pct": 1202.33,
+      "avg_pct": -10.2,
+      "sum_pct": -51.01
+    },
+    {
+      "month": "2024-02",
+      "count": 7,
+      "mean": -0.06821639677053486,
+      "sum": -0.47751477739374404,
+      "cum_sum_pct": 1154.58,
+      "avg_pct": -6.82,
+      "sum_pct": -47.75
+    },
+    {
+      "month": "2024-03",
+      "count": 8,
+      "mean": -0.03049275465063521,
+      "sum": -0.24394203720508167,
+      "cum_sum_pct": 1130.19,
+      "avg_pct": -3.05,
+      "sum_pct": -24.39
+    },
+    {
+      "month": "2024-04",
+      "count": 5,
+      "mean": -0.06940648342864471,
+      "sum": -0.3470324171432235,
+      "cum_sum_pct": 1095.49,
+      "avg_pct": -6.94,
+      "sum_pct": -34.7
+    },
+    {
+      "month": "2024-06",
+      "count": 20,
+      "mean": 0.018115277998974062,
+      "sum": 0.3623055599794813,
+      "cum_sum_pct": 1131.72,
+      "avg_pct": 1.81,
+      "sum_pct": 36.23
+    },
+    {
+      "month": "2024-07",
+      "count": 15,
+      "mean": -0.08748893010318794,
+      "sum": -1.312333951547819,
+      "cum_sum_pct": 1000.48,
+      "avg_pct": -8.75,
+      "sum_pct": -131.23
+    },
+    {
+      "month": "2024-08",
+      "count": 31,
+      "mean": 0.10309515520159564,
+      "sum": 3.1959498112494646,
+      "cum_sum_pct": 1320.08,
+      "avg_pct": 10.31,
+      "sum_pct": 319.59
+    },
+    {
+      "month": "2024-09",
+      "count": 32,
+      "mean": 0.06361122977084967,
+      "sum": 2.0355593526671893,
+      "cum_sum_pct": 1523.63,
+      "avg_pct": 6.36,
+      "sum_pct": 203.56
+    },
+    {
+      "month": "2024-10",
+      "count": 13,
+      "mean": -0.025631166916733197,
+      "sum": -0.3332051699175316,
+      "cum_sum_pct": 1490.31,
+      "avg_pct": -2.56,
+      "sum_pct": -33.32
+    },
+    {
+      "month": "2024-11",
+      "count": 51,
+      "mean": 0.09314394436430387,
+      "sum": 4.750341162579497,
+      "cum_sum_pct": 1965.35,
+      "avg_pct": 9.31,
+      "sum_pct": 475.03
+    },
+    {
+      "month": "2024-12",
+      "count": 18,
+      "mean": 0.08373911783372467,
+      "sum": 1.5073041210070441,
+      "cum_sum_pct": 2116.08,
+      "avg_pct": 8.37,
+      "sum_pct": 150.73
+    },
+    {
+      "month": "2025-01",
+      "count": 3,
+      "mean": -0.08382929761291429,
+      "sum": -0.25148789283874284,
+      "cum_sum_pct": 2090.93,
+      "avg_pct": -8.38,
+      "sum_pct": -25.15
+    },
+    {
+      "month": "2025-03",
+      "count": 2,
+      "mean": 0.03149999999999997,
+      "sum": 0.06299999999999994,
+      "cum_sum_pct": 2097.23,
+      "avg_pct": 3.15,
+      "sum_pct": 6.3
+    },
+    {
+      "month": "2025-04",
+      "count": 17,
+      "mean": 0.1109766527516436,
+      "sum": 1.8866030967779412,
+      "cum_sum_pct": 2285.89,
+      "avg_pct": 11.1,
+      "sum_pct": 188.66
+    },
+    {
+      "month": "2025-05",
+      "count": 10,
+      "mean": -0.03991885237087893,
+      "sum": -0.39918852370878927,
+      "cum_sum_pct": 2245.97,
+      "avg_pct": -3.99,
+      "sum_pct": -39.92
+    },
+    {
+      "month": "2025-06",
+      "count": 2,
+      "mean": -0.11477862595419847,
+      "sum": -0.22955725190839693,
+      "cum_sum_pct": 2223.01,
+      "avg_pct": -11.48,
+      "sum_pct": -22.96
+    },
+    {
+      "month": "2025-07",
+      "count": 5,
+      "mean": -0.10850088575874832,
+      "sum": -0.5425044287937416,
+      "cum_sum_pct": 2168.76,
+      "avg_pct": -10.85,
+      "sum_pct": -54.25
+    },
+    {
+      "month": "2025-08",
+      "count": 33,
+      "mean": 0.10761742932650477,
+      "sum": 3.5513751677746574,
+      "cum_sum_pct": 2523.9,
+      "avg_pct": 10.76,
+      "sum_pct": 355.14
+    },
+    {
+      "month": "2025-09",
+      "count": 47,
+      "mean": 0.11306499510988668,
+      "sum": 5.314054770164674,
+      "cum_sum_pct": 3055.31,
+      "avg_pct": 11.31,
+      "sum_pct": 531.41
+    },
+    {
+      "month": "2025-10",
+      "count": 40,
+      "mean": 0.07779870888159898,
+      "sum": 3.1119483552639595,
+      "cum_sum_pct": 3366.5,
+      "avg_pct": 7.78,
+      "sum_pct": 311.19
+    },
+    {
+      "month": "2025-11",
+      "count": 13,
+      "mean": 0.03048613291470431,
+      "sum": 0.39631972789115605,
+      "cum_sum_pct": 3406.13,
+      "avg_pct": 3.05,
+      "sum_pct": 39.63
+    },
+    {
+      "month": "2025-12",
+      "count": 11,
+      "mean": -0.0003867769622748056,
+      "sum": -0.004254546585022861,
+      "cum_sum_pct": 3405.71,
+      "avg_pct": -0.04,
+      "sum_pct": -0.43
+    },
+    {
+      "month": "2026-01",
+      "count": 3,
+      "mean": -0.1145744656378856,
+      "sum": -0.34372339691365683,
+      "cum_sum_pct": 3371.34,
+      "avg_pct": -11.46,
+      "sum_pct": -34.37
+    },
+    {
+      "month": "2026-02",
+      "count": 4,
+      "mean": 0.09921108303793644,
+      "sum": 0.39684433215174575,
+      "cum_sum_pct": 3411.02,
+      "avg_pct": 9.92,
+      "sum_pct": 39.68
+    },
+    {
+      "month": "2026-05",
+      "count": 6,
+      "mean": 0.16899999999999993,
+      "sum": 1.0139999999999996,
+      "cum_sum_pct": 3512.42,
+      "avg_pct": 16.9,
+      "sum_pct": 101.4
+    },
+    {
+      "month": "2026-06",
+      "count": 13,
+      "mean": 0.10375525101966646,
+      "sum": 1.348818263255664,
+      "cum_sum_pct": 3647.3,
+      "avg_pct": 10.38,
+      "sum_pct": 134.88
+    },
+    {
+      "month": "2026-07",
+      "count": 6,
+      "mean": 0.11991687041564786,
+      "sum": 0.7195012224938871,
+      "cum_sum_pct": 3719.25,
+      "avg_pct": 11.99,
+      "sum_pct": 71.95
+    },
+    {
+      "month": "2026-08",
+      "count": 3,
+      "mean": 0.16899999999999993,
+      "sum": 0.5069999999999998,
+      "cum_sum_pct": 3769.95,
+      "avg_pct": 16.9,
+      "sum_pct": 50.7
+    },
+    {
+      "month": "2026-09",
+      "count": 2,
+      "mean": 0.16899999999999993,
+      "sum": 0.33799999999999986,
+      "cum_sum_pct": 3803.75,
+      "avg_pct": 16.9,
+      "sum_pct": 33.8
+    }
+  ]
+}

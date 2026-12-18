@@ -1,0 +1,7 @@
+pytse-client
+pandas
+numpy
+openpyxl
+jdatetime
+plotly
+tenacity

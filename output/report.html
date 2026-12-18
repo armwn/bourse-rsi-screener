@@ -1,0 +1,219 @@
+<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RSI Divergence · 2026-12-19</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#f3f1ec; --bg2:#e8efe9; --ink:#1c1917; --muted:#78716c; --line:#d6d3d1;
+  --panel:#fffdf8; --panel2:#f7f4ee; --brand:#0f766e; --brand-ink:#134e4a;
+  --accent:#c2410c; --ok:#047857; --warn:#b45309; --danger:#be123c; --chip:#ecfdf5;
+  --shadow:0 10px 30px rgba(28,25,23,.06); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:
+    radial-gradient(1200px 500px at 100% -10%, #d9ebe4 0%, transparent 55%),
+    radial-gradient(900px 420px at -10% 0%, #f3e7d8 0%, transparent 50%),
+    var(--bg);
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif; line-height:1.7;
+}
+a{color:var(--brand-ink); text-decoration:none}
+.wrap{width:min(1180px, calc(100% - 32px)); margin:0 auto; padding:28px 0 64px}
+.topbar{
+  position:sticky; top:0; z-index:40; backdrop-filter:blur(10px);
+  background:rgba(243,241,236,.86); border-bottom:1px solid rgba(214,211,209,.7);
+}
+.topbar-inner{width:min(1180px, calc(100% - 32px)); margin:0 auto; display:flex; gap:16px; align-items:center; justify-content:space-between; padding:12px 0}
+.brand{display:flex; flex-direction:column; gap:2px; min-width:0}
+.brand strong{font-size:15px; letter-spacing:-.01em}
+.brand span{font-size:12px; color:var(--muted)}
+.nav{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
+.nav a{
+  font-size:13px; color:var(--ink); padding:8px 12px; border:1px solid transparent; border-radius:999px;
+  background:transparent; transition:background .2s ease, border-color .2s ease;
+}
+.nav a:hover{background:#fff; border-color:var(--line)}
+.refresh-btn{
+  font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+  color:#ecfdf5; background:var(--brand); border:1px solid var(--brand);
+  padding:8px 14px; border-radius:999px;
+}
+.refresh-btn:hover{filter:brightness(1.05)}
+.refresh-btn:disabled{opacity:.65; cursor:wait}
+.refresh-status{font-size:12px; color:var(--muted); max-width:220px}
+.hero{
+  margin-top:28px; padding:28px 28px 24px; border:1px solid rgba(15,118,110,.12);
+  border-radius:28px; background:
+    linear-gradient(135deg, rgba(255,253,248,.96), rgba(232,239,233,.92));
+  box-shadow:var(--shadow);
+}
+.kicker{display:inline-flex; align-items:center; gap:8px; color:var(--brand); font-size:13px; font-weight:600; margin-bottom:10px}
+.kicker i{width:8px; height:8px; border-radius:50%; background:var(--brand); display:inline-block}
+.hero h1{margin:0; font-size:clamp(28px, 4vw, 40px); line-height:1.25; letter-spacing:-.03em; color:var(--brand-ink)}
+.hero p{margin:10px 0 0; max-width:62ch; color:var(--muted); font-size:15px}
+.meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.pill{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+  background:#fff; border:1px solid var(--line); font-size:13px; color:var(--ink);
+}
+.pill b{font-weight:700}
+.pill .dot{width:7px; height:7px; border-radius:50%; background:var(--brand)}
+.pill.warn .dot{background:var(--warn)}
+.pill.danger .dot{background:var(--danger)}
+.metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px}
+.metric{padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.72); border:1px solid rgba(214,211,209,.8)}
+.metric .label{font-size:12px; color:var(--muted)}
+.metric .value{font-size:22px; font-weight:700; margin-top:4px; letter-spacing:-.02em}
+.section{margin-top:34px}
+.section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:12px; flex-wrap:wrap}
+.section-head h2{margin:0; font-size:22px; letter-spacing:-.02em}
+.section-head p{margin:4px 0 0; color:var(--muted); font-size:13px; max-width:70ch}
+.count{
+  min-width:42px; height:32px; padding:0 12px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--chip); color:var(--ok); font-weight:700; font-size:13px; border:1px solid #a7f3d0;
+}
+.toolbar{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 12px}
+.search{
+  flex:1; min-width:220px; border:1px solid var(--line); background:#fff; border-radius:12px;
+  padding:11px 14px; font:inherit; color:var(--ink); outline:none;
+}
+.search:focus{border-color:#99f6e4; box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.panel{
+  background:var(--panel); border:1px solid rgba(214,211,209,.9); border-radius:var(--radius);
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.panel-body{padding:16px 18px}
+.note{color:var(--muted); font-size:13px; margin:0 0 12px}
+.empty{
+  padding:28px 18px; text-align:center; color:var(--muted); background:
+    linear-gradient(180deg, #fff, #f7f4ee); border-radius:16px; border:1px dashed var(--line);
+}
+.table-wrap{overflow:auto; border-radius:14px; border:1px solid var(--line); background:#fff}
+table.data{border-collapse:separate; border-spacing:0; width:100%; min-width:720px; font-size:13px}
+table.data th, table.data td{padding:11px 12px; text-align:center; border-bottom:1px solid #f0eeea; white-space:nowrap}
+table.data th{
+  position:sticky; top:0; background:#134e4a; color:#ecfdf5; font-weight:600; z-index:1;
+}
+table.data tr:hover td{background:#f7fbf9}
+table.data tr:last-child td{border-bottom:0}
+.status{
+  display:inline-flex; align-items:center; justify-content:center; padding:4px 10px; border-radius:999px;
+  font-size:12px; font-weight:600; border:1px solid transparent;
+}
+.status-ok{background:#ecfdf5; color:#047857; border-color:#a7f3d0}
+.status-wait{background:#fff7ed; color:#c2410c; border-color:#fed7aa}
+.status-bad{background:#fff1f2; color:#be123c; border-color:#fecdd3}
+.status-neutral{background:#f5f5f4; color:#57534e; border-color:#e7e5e4}
+.chart-block{margin-top:14px; padding:8px; border-radius:16px; background:#fff; border:1px solid var(--line)}
+.chart-block + .chart-block{margin-top:12px}
+.details{margin-top:14px}
+.details summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:12px 14px; border-radius:14px; background:var(--panel2); border:1px solid var(--line);
+  font-weight:600; font-size:14px;
+}
+.details summary::-webkit-details-marker{display:none}
+.details[open] summary{border-radius:14px 14px 0 0; border-bottom-color:transparent}
+.details .rules{padding:14px 16px; border:1px solid var(--line); border-top:0; border-radius:0 0 14px 14px; background:#fff; color:var(--muted); font-size:13px}
+.rules ul{margin:8px 0 0; padding-right:18px}
+.alert{
+  margin-top:12px; padding:12px 14px; border-radius:14px; background:#fff7ed; color:#9a3412;
+  border:1px solid #fed7aa; font-size:13px;
+}
+.footer{
+  margin-top:40px; padding:16px 18px; border-radius:16px; background:rgba(28,25,23,.04);
+  color:var(--muted); font-size:12px; border:1px solid var(--line);
+}
+@media (max-width:900px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .topbar-inner{flex-direction:column; align-items:stretch}
+  .nav{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .wrap{width:min(100% - 20px, 1180px)}
+  .hero{padding:22px 18px}
+  .metrics{grid-template-columns:1fr}
+}
+</style></head><body data-repo="armwn/bourse-rsi-screener" data-workflow="update-report.yml"><div class="topbar"><div class="topbar-inner"><div class="brand"><strong>RSI Divergence Screener</strong><span>بورس ایران · گزارش 1405/09/28</span></div><nav class="nav"><a href="#signals">سیگنال‌ها</a><a href="#suspects">مشکوک</a><a href="#manual-d">دستی روزانه</a><a href="#manual-w">دستی هفتگی</a><a href="#rules">قواعد</a><button type="button" class="refresh-btn" id="refresh-btn">بروزرسانی</button><span class="refresh-status" id="refresh-status"></span></nav></div></div><div class="wrap"><header class="hero"><div class="kicker"><i></i>اسکرینر واگرایی مثبت RSI</div><h1>مرور سریع فرصت‌های آماده بررسی</h1><p>سیگنال‌های تازه، موارد نزدیک به سیگنال، و فهرست نامزدهای دستی در یک نگاه. برای هر ردیف، ستون چشم‌انداز می‌گوید تقریباً چند روز صبر کنید، با چه احتمالی، و چه بازده‌ای انتظار می‌رود (بر اساس آمار تاریخی همان تایم‌فریم).</p><div class="meta"><span class="pill"><span class="dot"></span>اجرا: <b>1405/09/28</b> (2026-12-19)</span><span class="pill"><span class="dot"></span>آخرین داده: <b>1405/09/25</b> (2026-12-16)</span><span class="pill "><span class="dot"></span>دانلود ناموفق: <b>0</b></span></div><div class="metrics"><div class="metric"><div class="label">نمادهای بررسی‌شده</div><div class="value">833<span style="font-size:13px;color:var(--muted);font-weight:500"> / 963</span></div></div><div class="metric"><div class="label">سیگنال جدید</div><div class="value">0</div></div><div class="metric"><div class="label">موارد مشکوک</div><div class="value">0</div></div><div class="metric"><div class="label">حذف‌شده / کم‌نقد</div><div class="value">130</div></div></div></header><section class="section" id="signals"><div class="section-head"><div><h2>سیگنال‌های جدید</h2><p>واگرایی مثبت تایید‌شده در بازه اخیر؛ وضعیت ورود و سطوح ریسک کنار هم آمده است.</p></div><span class="count">0</span></div><div class="empty">امروز سیگنال جدیدی پیدا نشد.</div></section><section class="section" id="suspects"><div class="section-head"><div><h2>موارد مشکوک</h2><p>هنوز سیگنال قطعی نیستند؛ برای رصد نزدیک به نقطه تایید یا کمی خارج از آستانه RSI نگه داشته شده‌اند.</p></div><span class="count">0</span></div><div class="panel"><div class="panel-body"><p class="note">«در حال شکل‌گیری»: کف دوم هنوز تایید نشده (تا 2 کندل بعد). «RSI کمی بالای آستانه»: واگرایی کامل با RSI بین 30 و 35.</p><div class="empty">مورد مشکوکی ثبت نشد.</div></div></div></section><section class="section" id="manual-d"><div class="section-head"><div><h2>بررسی دستی · روزانه</h2><p>نمادهایی که RSI روزانه (21) آخرین کندل زیر 30 است. این فهرست سیگنال نیست؛ برای مرور چشمی است.</p></div><span class="count">0</span></div><div class="panel"><div class="panel-body"><div class="empty">موردی نبود.</div></div></div></section><section class="section" id="manual-w"><div class="section-head"><div><h2>بررسی دستی · هفتگی</h2><p>نمادهایی که RSI هفتگی (12) زیر 30 است؛ کندل هفته جاری اگر ناتمام باشد هم حساب می‌شود. این فهرست سیگنال نیست؛ برای مرور چشمی است.</p></div><span class="count">0</span></div><div class="panel"><div class="panel-body"><div class="empty">موردی نبود.</div></div></div></section><section class="section" id="rules"><details class="details"><summary><span>قواعد اسکرینر</span><span style="color:var(--muted);font-weight:500;font-size:12px">باز کردن</span></summary><div class="rules"><ul><li>قیمت مبنا: close (تعدیل‌شده)</li><li>پیوت: کمترین قیمت در 3 کندل قبل و 2 کندل بعد</li><li>RSI روزانه 21 / هفتگی 12 · هر دو کف زیر 30</li><li>شرط واگرایی: قیمت LL و RSI HL</li><li>ورود: بعد از اولین کندل صعودی تاییدی</li><li>اهداف نمایشی: 15٪ و 20٪ · حد ضرر 10٪</li><li>چشم‌انداز هر ردیف: میانگین روز نگهداری، احتمال موفقیت و بازده مورد انتظار از آمار تاریخی ۵ سالهٔ همان تایم‌فریم (پیش‌بینی قطعی نیست).</li></ul></div></details></section><div class="footer">این ابزار صرفاً تحلیلی است و توصیه سرمایه‌گذاری نیست. نتایج گذشته تضمینی برای آینده نیست.</div></div><script>
+(function(){
+  function bindSearch(inputId, tableId){
+    var input = document.getElementById(inputId);
+    var table = document.getElementById(tableId);
+    if(!input || !table) return;
+    var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+    input.addEventListener('input', function(){
+      var q = (input.value || '').trim().toLowerCase();
+      rows.forEach(function(row){
+        var text = (row.getAttribute('data-search') || row.textContent || '').toLowerCase();
+        row.style.display = !q || text.indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+  }
+  bindSearch('q-signals', 'tbl-signals');
+  bindSearch('q-suspects', 'tbl-suspects');
+  bindSearch('q-manual-d', 'tbl-manual-d');
+  bindSearch('q-manual-w', 'tbl-manual-w');
+
+  var REPO = document.body.getAttribute('data-repo') || '';
+  var WORKFLOW = document.body.getAttribute('data-workflow') || 'update-report.yml';
+  var btn = document.getElementById('refresh-btn');
+  var statusEl = document.getElementById('refresh-status');
+  function setStatus(text){ if(statusEl) statusEl.textContent = text || ''; }
+  function sleep(ms){ return new Promise(function(resolve){ setTimeout(resolve, ms); }); }
+  function authHeaders(token){
+    return {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  async function waitForRun(startedAt){
+    for(var i = 0; i < 150; i++){
+      await sleep(6000);
+      var res = await fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/' + WORKFLOW + '/runs?per_page=8');
+      if(!res.ok) continue;
+      var data = await res.json();
+      var runs = data.workflow_runs || [];
+      var run = runs.find(function(r){ return new Date(r.created_at).getTime() >= startedAt - 20000; });
+      if(!run) { setStatus('در صف بروزرسانی...'); continue; }
+      if(run.status !== 'completed'){ setStatus('در حال بروزرسانی گزارش...'); continue; }
+      if(run.conclusion === 'success'){
+        setStatus('بروزرسانی تمام شد. در حال بارگذاری...');
+        location.replace(location.pathname + '?t=' + Date.now());
+        return;
+      }
+      throw new Error('اجرای بروزرسانی ناموفق بود.');
+    }
+    throw new Error('بروزرسانی بیش از حد طول کشید. کمی بعد صفحه را تازه کنید.');
+  }
+  if(btn){
+    btn.addEventListener('click', async function(){
+      if(!REPO){ setStatus('مخزن گیت‌هاب مشخص نیست.'); return; }
+      var token = localStorage.getItem('gh_workflow_token') || '';
+      if(!token){
+        token = (prompt('برای بروزرسانی، توکن گیت‌هاب را یک‌بار وارد کنید.\nدسترسی لازم: Actions روی همین مخزن.') || '').trim();
+        if(!token) return;
+        localStorage.setItem('gh_workflow_token', token);
+      }
+      btn.disabled = true;
+      setStatus('درخواست بروزرسانی ارسال شد...');
+      var startedAt = Date.now();
+      try{
+        var dispatch = await fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/' + WORKFLOW + '/dispatches', {
+          method: 'POST',
+          headers: Object.assign({'Content-Type': 'application/json'}, authHeaders(token)),
+          body: JSON.stringify({ref: 'main'})
+        });
+        if(dispatch.status === 401 || dispatch.status === 403){
+          localStorage.removeItem('gh_workflow_token');
+          throw new Error('توکن نامعتبر است. دوباره دکمه را بزنید و توکن درست را وارد کنید.');
+        }
+        if(dispatch.status !== 204){
+          throw new Error('ارسال درخواست بروزرسانی انجام نشد.');
+        }
+        await waitForRun(startedAt);
+      }catch(err){
+        setStatus(err && err.message ? err.message : 'بروزرسانی انجام نشد.');
+        btn.disabled = false;
+      }
+    });
+  }
+})();
+</script></body></html>
