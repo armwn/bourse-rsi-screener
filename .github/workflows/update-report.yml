@@ -19,6 +19,15 @@ jobs:
   update:
     runs-on: [self-hosted, windows, bourse]
     steps:
+      - name: Put Git bash on PATH
+        shell: powershell
+        run: |
+          $gitBin = "C:\Program Files\Git\bin"
+          $gitUsr = "C:\Program Files\Git\usr\bin"
+          if (-not (Test-Path "$gitBin\bash.exe")) { throw "Git bash not found" }
+          Add-Content -Path $env:GITHUB_PATH -Value $gitBin
+          Add-Content -Path $env:GITHUB_PATH -Value $gitUsr
+
       - uses: actions/checkout@v4
         with:
           clean: false
