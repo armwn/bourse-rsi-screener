@@ -44,8 +44,8 @@ CFG = {
     "min_bars": {"D": 120, "W": 50},
     "min_avg_value": 2e9,
     "exclude_rights": True,
-    "workers": 12,
-    "analyze_workers": 6,
+    "workers": 20,
+    "analyze_workers": 10,
     "incremental_scan": True,       # فقط نمادهایی که دیتاشان عوض شده دوباره اسکن می‌شوند
     "chart_bars_before": {"D": 40, "W": 25},
     # --- چشم‌انداز انتظار (از آمار تاریخی ۵ ساله، اختیاری) ---
@@ -372,13 +372,145 @@ def _normalize(df):
     out["low"] = out[["low", "open", "close"]].min(axis=1)
     return out.drop_duplicates("date").sort_values("date").reset_index(drop=True)
 
+_HTTP = threading.local()
+
+def _http_session():
+    s = getattr(_HTTP, "session", None)
+    if s is None:
+        import requests
+        from requests.adapters import HTTPAdapter
+        s = requests.Session()
+        s.headers["User-Agent"] = "Mozilla/5.0"
+        adapter = HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=0)
+        s.mount("http://", adapter)
+        s.mount("https://", adapter)
+        _HTTP.session = s
+    return s
+
+def _fa_symbol(text):
+    return str(text or "").replace("ك", "ک").replace("ي", "ی").replace("\u200c", "").strip()
+
+def _download_history_df(sym):
+    """دانلود مستقیم تاریخچه؛ بدون ThreadPool تو در تو و session جدید برای هر نماد."""
+    from io import StringIO
+    from pytse_client import symbols_data, translations, tse_settings
+    from pytse_client.download import _adjust_data_frame, adjust_price, _handle_ticker_index
+
+    index = _handle_ticker_index(sym)
+    if index is None:
+        raise ValueError(f"cannot find symbol: {sym}")
+    indexes = [index] + list(symbols_data.get_ticker_old_index(sym) or [])
+    session = _http_session()
+    frames = []
+    for ticker_index in indexes:
+        url = tse_settings.TSE_TICKER_EXPORT_DATA_ADDRESS.format(ticker_index)
+        resp = session.get(url, timeout=(4, 12))
+        resp.raise_for_status()
+        raw = pd.read_csv(StringIO(resp.text))
+        if raw is None or raw.empty:
+            continue
+        raw = raw.iloc[::-1].reset_index(drop=True)
+        raw = raw.rename(columns=translations.HISTORY_FIELD_MAPPINGS)
+        drop_cols = [c for c in ("<PER>", "<TICKER>") if c in raw.columns]
+        if drop_cols:
+            raw = raw.drop(columns=drop_cols)
+        _adjust_data_frame(raw, False)
+        frames.append(raw)
+    if not frames:
+        return pd.DataFrame()
+    df = pd.concat(frames, ignore_index=True, sort=False).sort_values("date").reset_index(drop=True)
+    if CFG["adjust_prices"]:
+        df = adjust_price(df)
+    return df
+
 def download_symbol(sym, fetcher=None):
     if fetcher is None:
-        import pytse_client as tse
-        fetcher = lambda s: tse.download(symbols=s, write_to_csv=False, adjust=CFG["adjust_prices"], include_jdate=False)
+        return _normalize(_download_history_df(sym))
     res = fetcher(sym)
     df = res[sym] if isinstance(res, dict) else res
     return _normalize(df)
+
+def previous_trading_day(day):
+    d = day - dt.timedelta(days=1)
+    while d.weekday() not in TRADING_WEEKDAYS:
+        d -= dt.timedelta(days=1)
+    return d
+
+def _closes_match(a, b):
+    try:
+        a, b = float(a), float(b)
+    except Exception:
+        return False
+    if not (np.isfinite(a) and np.isfinite(b)) or a <= 0 or b <= 0:
+        return False
+    return abs(a - b) <= max(1.0, 0.002 * abs(a))
+
+def fetch_market_snapshot():
+    """یک درخواست برای قیمت روز همه نمادها + تاریخ آخرین روز معاملاتی."""
+    from pytse_client.ticker_statisticals.utils import get_keys_of_market_watch
+    session = _http_session()
+    market_day = None
+    try:
+        deven = session.get("http://service.tsetmc.com/tsev2/data/TseClient2.aspx?t=LastPossibleDeven", timeout=(4, 8))
+        deven.raise_for_status()
+        raw = "".join(ch for ch in deven.text if ch.isdigit())
+        if len(raw) >= 8:
+            market_day = dt.datetime.strptime(raw[:8], "%Y%m%d").date()
+    except Exception as e:
+        log(f"[data] last market day lookup failed ({e})")
+    resp = session.get("http://old.tsetmc.com/tsev2/data/MarketWatchInit.aspx?h=0&r=0", timeout=(4, 12))
+    resp.raise_for_status()
+    parts = resp.text.split("@")
+    blob = parts[2] if len(parts) > 2 else ""
+    keys = get_keys_of_market_watch()
+    out = {}
+    for item in blob.split(";"):
+        if not item:
+            continue
+        vals = item.split(",")
+        row = dict(zip(keys, vals))
+        sym = _fa_symbol(row.get("symbol"))
+        if not sym:
+            continue
+        out[sym] = row
+    if market_day is None:
+        market_day = expected_last_trading_day()
+    return market_day, out
+
+def symbol_last_closes(symbols=None):
+    c = _conn()
+    q = ("SELECT p.symbol, p.date, p.close FROM prices p "
+         "JOIN (SELECT symbol, MAX(date) AS date FROM prices GROUP BY symbol) t "
+         "ON p.symbol=t.symbol AND p.date=t.date")
+    rows = c.execute(q).fetchall()
+    out = {r[0]: (r[1], r[2]) for r in rows}
+    if symbols is None:
+        return out
+    return {s: out[s] for s in symbols if s in out}
+
+def _bulk_today_bar(row, market_day):
+    try:
+        close = float(row.get("last_price") or 0)
+        high = float(row.get("max_price") or 0)
+        low = float(row.get("min_price") or 0)
+        open_ = float(row.get("open_price") or 0)
+        volume = float(row.get("volume_of_trans") or 0)
+        value = float(row.get("value_of_trans") or 0)
+    except Exception:
+        return None
+    if close <= 0 or volume <= 0:
+        return None
+    if open_ <= 0:
+        open_ = close
+    if high <= 0:
+        high = max(open_, close)
+    if low <= 0:
+        low = min(open_, close)
+    return pd.DataFrame([{
+        "date": pd.Timestamp(market_day),
+        "open": open_, "high": max(high, open_, close), "low": min(low, open_, close),
+        "close": close, "volume": volume, "value": value,
+    }])
 
 def _entry_from_db(sym):
     c = _conn()
@@ -440,6 +572,41 @@ def update_data(symbols, refresh=False, fetcher=None):
         elif r == "fresh": n_fresh += 1
         else: n_dead += 1
 
+    # مسیر سریع روزانه: یک دیده‌بان بازار برای همه نمادهایی که فقط یک روز عقب هستند.
+    if todo and not refresh and fetcher is None:
+        try:
+            market_day, snap = fetch_market_snapshot()
+            prev_day = previous_trading_day(market_day)
+            lasts = symbol_last_closes(todo)
+            remain, appended = [], 0
+            for s in todo:
+                last = lasts.get(s)
+                row = snap.get(_fa_symbol(s))
+                bar = _bulk_today_bar(row, market_day) if row else None
+                if (last and last[0] == str(prev_day) and bar is not None
+                        and _closes_match(last[1], row.get("yesterday_price"))):
+                    store_symbol(s, bar)
+                    idx[s] = {"last": str(market_day), "checked": time.time(), "dead": False, "pc": _pc()}
+                    appended += 1
+                elif last and last[0] == str(market_day):
+                    idx[s] = {"last": last[0], "checked": time.time(), "dead": False, "pc": _pc()}
+                else:
+                    remain.append(s)
+            if appended:
+                _save_index(idx)
+                mlast = market_last_date()
+                n_fresh += appended
+                log(f"[data] bulk append: {appended} | market day: {market_day} | remaining full downloads: {len(remain)}")
+            todo = remain
+        except Exception as e:
+            msg = str(e)
+            log(f"[data] bulk market watch failed ({e})")
+            if any(x in msg for x in ("ConnectTimeout", "Connection", "timed out", "Max retries", "NameResolution")):
+                log("[data] TSETMC unreachable; keeping local database and skipping downloads")
+                todo = []
+            else:
+                log("[data] falling back to per-symbol download")
+
     # اگر بازار در DB از تقویم عقب است، اول چند نماد نقدشونده را تست کن؛
     # اگر API هنوز روز جدید ندارد، از دانلود مجدد همه نمادها صرف‌نظر کن.
     if todo and not refresh and mlast < expected and len(todo) > 30:
@@ -487,14 +654,17 @@ def update_data(symbols, refresh=False, fetcher=None):
         f"stopped/delisted (skipped): {n_dead} | expected: {expected} | market DB last: {mlast}")
 
     def job(s):
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 d = download_symbol(s, fetcher)
                 if len(d):
                     return s, "ok", str(d["date"].iloc[-1].date()), d
                 return s, "empty", None, None
-            except Exception:
-                time.sleep(1 + attempt)
+            except Exception as e:
+                msg = str(e)
+                if any(x in msg for x in ("ConnectTimeout", "timed out", "Max retries", "NameResolution")):
+                    return s, "fail", None, None
+                time.sleep(0.4 + attempt)
         return s, "fail", None, None
 
     counts = {"new": 0, "appended": 0, "replaced": 0}
@@ -520,11 +690,13 @@ def update_data(symbols, refresh=False, fetcher=None):
                     log(f"  {i}/{len(todo)}"); _save_index(idx)
     if fails:
         log(f"[data] retrying {len(fails)} failed symbols...")
-        time.sleep(3)
+        time.sleep(1)
         again = []
-        for s in fails:
-            res = job(s); record(res)
-            if res[1] == "fail": again.append(s)
+        with ThreadPoolExecutor(max_workers=CFG["workers"]) as ex:
+            for res in ex.map(job, fails):
+                record(res)
+                if res[1] == "fail":
+                    again.append(res[0])
         fails = again
     _save_index(idx)
     if todo:
